@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TET Paper-2 Social Mock Test - Part 1 (Hindi)</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: #e8f5e9; padding: 20px; line-height: 1.6; }
+        .container { max-width: 900px; margin: 0 auto; background: white; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); overflow: hidden; }
+        .header { background: linear-gradient(135deg, #2e7d32, #66bb6a); color: white; padding: 25px; text-align: center; }
+        .timer-bar { background: #c8e6c9; padding: 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #a5d6a7; position: sticky; top: 0; z-index: 100; }
+        .quiz-body { padding: 25px; }
+        .question-card { margin-bottom: 30px; padding: 20px; border: 1px solid #eee; border-radius: 10px; background: #fff; border-left: 5px solid #2e7d32; }
+        .question-text { font-size: 1.1rem; font-weight: 600; margin-bottom: 15px; color: #333; }
+        .option-item { margin-bottom: 10px; }
+        .option-item label { display: block; padding: 12px; border: 1px solid #ddd; border-radius: 8px; cursor: pointer; transition: 0.3s; }
+        .option-item label:hover { background: #e8f5e9; border-color: #2e7d32; }
+        #submit-btn { width: 100%; padding: 15px; background: #2e7d32; color: white; border: none; border-radius: 8px; font-size: 1.2rem; cursor: pointer; font-weight: bold; }
+        #result-section { display: none; padding: 30px; text-align: center; }
+        .score-circle { width: 150px; height: 150px; border-radius: 50%; background: #2e7d32; color: white; display: flex; align-items: center; justify-content: center; font-size: 2.2rem; margin: 20px auto; font-weight: bold; }
+        .review-card { padding: 20px; margin-bottom: 20px; border-radius: 10px; text-align: left; border: 1px solid #ddd; }
+        .correct-card { border-left: 5px solid #28a745; background: #f4fff6; }
+        .wrong-card { border-left: 5px solid #dc3545; background: #fff5f5; }
+        .footer { background: #333; color: white; padding: 20px; text-align: center; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>TET पेपर-2: सामाजिक अध्ययन</h1>
+        <p>भाग 1: सौर मंडल - पृथ्वी - अक्षांश और देशांतर | भूगोल</p>
+    </div>
+
+    <div class="timer-bar">
+        <div id="timer" style="font-weight: bold; color: #1b5e20; font-size: 1.2rem;">शेष समय: 30:00</div>
+        <div id="q-counter">प्रश्न संख्या: 30</div>
+    </div>
+
+    <div class="quiz-body" id="quiz-area">
+        <form id="quizForm">
+            <div id="questions-container"></div>
+            <button type="button" id="submit-btn" onclick="submitQuiz()">परिणाम जमा करें / Submit Results</button>
+        </form>
+    </div>
+
+    <div id="result-section">
+        <h2 style="color: #2e7d32;">भूगोल भाग 1 पूरा हुआ!</h2>
+        <div class="score-circle" id="score-val">0%</div>
+        <p id="marks-summary" style="margin-bottom: 20px; font-size: 1.2rem;"></p>
+        <div id="review-container"></div>
+        <button onclick="location.reload()" style="padding: 10px 20px; cursor:pointer; background:#333; color:white; border:none; border-radius:5px;">पुनः प्रयास करें / Restart</button>
+    </div>
+
+    <div class="footer">
+        <p><strong>तैयारकर्ता: ए. मुनिंदर राजू</strong></p>
+        <p>GHM चिंचोली बी, जिला निर्मल</p>
+    </div>
+</div>
+
+<script>
+    const questions = [
+        { q: "सौर मंडल में 'नीला ग्रह' (Blue Planet) किसे कहा जाता है?", options: ["शुक्र (Venus)", "मंगल (Mars)", "पृथ्वी (Earth)", "शनि (Saturn)"], correct: 2 },
+        { q: "पृथ्वी के सबसे निकटतम तारा कौन सा है?", options: ["चंद्रमा", "सूर्य (Sun)", "प्रोक्सिमा सेंटौरी", "ध्रुव तारा"], correct: 1 },
+        { q: "पृथ्वी को दो बराबर हिस्सों में बांटने वाली काल्पनिक रेखा कौन सी है?", options: ["मकर रेखा", "कर्क रेखा", "भूमध्य रेखा (Equator)", "ग्रीनविच रेखा"], correct: 2 },
+        { q: "सबसे बड़ा अक्षांश (Latitude) कौन सा है?", options: ["आर्कटिक वृत्त", "मकर रेखा", "भूमध्य रेखा (Equator)", "दक्षिण ध्रुव"], correct: 2 },
+        { q: "पृथ्वी का अपनी धुरी पर घूमना क्या कहलाता है?", options: ["परिक्रमण (Revolution)", "घूर्णन (Rotation)", "कक्षा", "झुकाव"], correct: 1 },
+        { q: "दिन और रात बनने का क्या कारण है?", options: ["पृथ्वी का परिक्रमण", "पृथ्वी का घूर्णन (Rotation)", "ग्रहण", "सूर्य की गति"], correct: 1 },
+        { q: "पृथ्वी को सूर्य के चारों ओर एक चक्कर लगाने में कितना समय लगता है?", options: ["24 घंटे", "365 1/4 दिन", "30 दिन", "366 दिन"], correct: 1 },
+        { q: "ऋतुओं (Seasons) के परिवर्तन का मुख्य कारण क्या है?", options: ["पृथ्वी का घूर्णन", "पृथ्वी का परिक्रमण (Revolution)", "चंद्रमा की गति", "वायु दबाव"], correct: 1 },
+        { q: "पृथ्वी की सबसे आंतरिक परत कौन सी है?", options: ["भूपर्पटी (Crust)", "मैंटल (Mantle)", "क्रोड (Core)", "स्थलमंडल"], correct: 2 },
+        { q: "पृथ्वी की सबसे ऊपरी पथरीली परत को क्या कहते हैं?", options: ["भूपर्पटी (Crust)", "क्रोड", "मैंटल", "मैग्मा"], correct: 0 },
+        { q: "ग्रीनविच रेखांश (0° Longitude) किस शहर से होकर गुजरता है?", options: ["न्यूयार्क", "लंदन (London)", "पेरिस", "दिल्ली"], correct: 1 },
+        { q: "किस देशांतर को अंतर्राष्ट्रीय तिथि रेखा (International Date Line) कहा जाता है?", options: ["0°", "90°", "180°", "360°"], correct: 2 },
+        { q: "दो क्रमागत देशांतरों के बीच समय का अंतर कितना होता है?", options: ["1 मिनट", "4 मिनट", "15 मिनट", "1 घंटा"], correct: 1 },
+        { q: "भारतीय मानक समय रेखा (IST) कौन सी है?", options: ["80° E", "82 1/2° E", "88° E", "90° E"], correct: 1 },
+        { q: "उस स्थिति को क्या कहते हैं जब पृथ्वी सूर्य से अधिकतम दूरी पर होती है?", options: ["अपसौर (Aphelion)", "उपसौर (Perihelion)", "विषुव", "ग्रहण"], correct: 0 },
+        { q: "सौर मंडल का सबसे गर्म ग्रह कौन सा है?", options: ["बुध", "शुक्र (Venus)", "मंगल", "बृहस्पति"], correct: 1 },
+        { q: "किस ग्रह को 'पृथ्वी की जुड़वां बहन' (Earth's Twin) कहा जाता है?", options: ["शुक्र (Venus)", "मंगल", "शनि", "नेपच्यून"], correct: 0 },
+        { q: "पृथ्वी की वह परत जिसमें सिलिका और एल्युमीनियम की प्रचुरता होती है?", options: ["सियाल (Sial)", "सिमा (Sima)", "निफे (Nife)", "क्रोड"], correct: 0 },
+        { q: "वे दिन जब दिन और रात बराबर होते हैं, उन्हें क्या कहते हैं?", options: ["अयनांत", "विषुव (Equinoxes)", "उपसौर", "ग्रहण"], correct: 1 },
+        { q: "सूर्य के चारों ओर ग्रहों के निश्चित मार्ग को क्या कहते हैं?", options: ["अक्ष", "कक्षा (Orbit)", "वृत्त", "रेखा"], correct: 1 },
+        { q: "ग्लोब पर खींची गई क्षैतिज काल्पनिक रेखाएं क्या हैं?", options: ["अक्षांश (Latitudes)", "देशांतर (Longitudes)", "धुरी", "कोई नहीं"], correct: 0 },
+        { q: "कुल अक्षांशों की संख्या कितनी है?", options: ["90", "180", "181", "360"], correct: 2 },
+        { q: "कुल देशांतरों की संख्या कितनी है?", options: ["180", "181", "360", "90"], correct: 2 },
+        { q: "पृथ्वी अपनी धुरी पर कितने डिग्री झुकी हुई है?", options: ["23 1/2°", "66 1/2°", "90°", "0°"], correct: 0 },
+        { q: "सूर्य के प्रकाश को पृथ्वी तक पहुँचने में लगभग कितना समय लगता है?", options: ["8 मिनट", "10 मिनट", "1 घंटा", "5 मिनट"], correct: 0 },
+        { q: "सबसे बड़ा ग्रह कौन सा है?", options: ["शनि", "बृहस्पति (Jupiter)", "पृथ्वी", "शुक्र"], correct: 1 },
+        { q: "सौर मंडल में ग्रहों की कुल संख्या कितनी है?", options: ["7", "8", "9", "10"], correct: 1 },
+        { q: "कर्क रेखा का मान क्या है?", options: ["23 1/2° S", "23 1/2° N", "66 1/2° N", "0°"], correct: 1 },
+        { q: "पृथ्वी के क्रोड (Core) में मुख्य रूप से कौन सी धातुएं पाई जाती हैं?", options: ["सिलिका, मैग्नीशियम", "निकेल, लोहा (Nife)", "एल्युमीनियम, निकेल", "लोहा, तांबा"], correct: 1 },
+        { q: "सबसे कम घनत्व वाला ग्रह कौन सा है (जो पानी पर तैर सकता है)?", options: ["शनि (Saturn)", "मंगल", "शुक्र", "यूरेनस"], correct: 0 }
+    ];
+
+    function renderQuestions() {
+        const container = document.getElementById('questions-container');
+        questions.forEach((q, index) => {
+            let optionsHtml = q.options.map((opt, i) => `
+                <div class="option-item">
+                    <label><input type="radio" name="q${index}" value="${i}"> ${opt}</label>
+                </div>
+            `).join('');
+            container.innerHTML += `<div class="question-card"><div class="question-text">${index + 1}. ${q.q}</div>${optionsHtml}</div>`;
+        });
+    }
+
+    function submitQuiz() {
+        let score = 0;
+        let reviewHtml = "";
+        questions.forEach((q, index) => {
+            const selected = document.querySelector(`input[name="q${index}"]:checked`);
+            const userAns = selected ? parseInt(selected.value) : -1;
+            const isCorrect = userAns === q.correct;
+            if (isCorrect) score++;
+            reviewHtml += `<div class="review-card ${isCorrect ? 'correct-card' : 'wrong-card'}">
+                <p><strong>प्रश्न ${index + 1}:</strong> ${q.q}</p>
+                <p>आपका उत्तर: ${userAns === -1 ? 'चयन नहीं किया' : q.options[userAns]}</p>
+                ${!isCorrect ? `<p style="color:green; font-weight:bold;">सही उत्तर: ${q.options[q.correct]}</p>` : ''}
+            </div>`;
+        });
+        document.getElementById('quiz-area').style.display = 'none';
+        document.getElementById('result-section').style.display = 'block';
+        document.getElementById('score-val').innerText = `${((score/30)*100).toFixed(1)}%`;
+        document.getElementById('marks-summary').innerText = `आपने 30 में से ${score} अंक प्राप्त किए।`;
+        document.getElementById('review-container').innerHTML = reviewHtml;
+        window.scrollTo(0,0);
+    }
+
+    window.onload = renderQuestions;
+</script>
+</body>
+</html>
